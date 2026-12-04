@@ -2,7 +2,9 @@
 
 [![mcptry](https://mcptry.com/badge/ai.honeyb/honeyb)](https://mcptry.com/servers/ai.honeyb/honeyb)
 
-AI search visibility for agents. Honeyb asks ChatGPT, Gemini, Claude, Perplexity, Grok, Google AI Mode, Google AI Overviews, DeepSeek, Copilot, Naver AI Briefing, Naver AI Mode and ERNIE the questions your buyers ask, and reads which brands and sources each answer names. It also checks Google rankings, Google result pages and AI Overviews, keyword volume and difficulty, and backlinks.
+Turn any AI agent into an SEO and AI visibility expert. Real answers from the live AI apps your buyers use, not model APIs.
+
+Honeyb asks ChatGPT, Gemini, Claude, Perplexity, Grok, Google AI Mode, Google AI Overviews, DeepSeek, Copilot, Naver AI Briefing, Naver AI Mode and ERNIE the questions your buyers ask, and reads which brands and sources each answer names. It also checks Google rankings, Google result pages and AI Overviews, keyword volume and difficulty, and backlinks.
 
 This is a hosted remote server. There is no code to install or run. Add one URL to Claude Code, Cursor, Codex or any MCP client and send your Honeyb API key. This repository holds the setup guide and the registry entry, `server.json`.
 
@@ -115,7 +117,7 @@ Sixteen tools. Eight spend credits; the eight that read, list or poll are free. 
 
 ## Engines and prices
 
-Twelve engines: ChatGPT (`chatgpt`), Gemini (`gemini`), Claude (`claude`), Perplexity (`perplexity`), Grok (`grok`), Google AI Mode (`google_ai_mode`), Google AI Overviews (`google_ai_overviews`), DeepSeek (`deepseek`), Copilot (`copilot`), Naver AI Briefing (`naver_ai_briefing`), Naver AI Mode (`naver_ai_mode`) and ERNIE (`ernie`). ChatGPT, Google AI Overviews and Google AI Mode are captured from the live apps, with no memory and no personalization.
+Twelve engines: ChatGPT (`chatgpt`), Gemini (`gemini`), Claude (`claude`), Perplexity (`perplexity`), Grok (`grok`), Google AI Mode (`google_ai_mode`), Google AI Overviews (`google_ai_overviews`), DeepSeek (`deepseek`), Copilot (`copilot`), Naver AI Briefing (`naver_ai_briefing`), Naver AI Mode (`naver_ai_mode`) and ERNIE (`ernie`). All twelve are captured from the live apps and search pages people use, not from model APIs, with no memory and no personalization.
 
 Raw is the answer text and every source it cited. Enriched is the same answer read into the brands detected, the competitors named, the sentiment and every source classified.
 
