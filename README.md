@@ -1,6 +1,6 @@
 # Honeyb MCP server
 
-AI search visibility for agents. Honeyb asks ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Claude, Perplexity, Grok and DeepSeek the questions your buyers ask, reads which brands and sources each answer names, and checks Google rankings.
+AI search visibility for agents. Honeyb asks ChatGPT, Gemini, Claude, Perplexity, Grok, Google AI Mode, Google AI Overviews, DeepSeek, Copilot, Naver AI Briefing, Naver AI Mode and ERNIE the questions your buyers ask, and reads which brands and sources each answer names. It also checks Google rankings, Google result pages and AI Overviews, keyword volume and difficulty, and backlinks.
 
 This is a hosted remote server. There is no code to install or run. Add one URL to Claude Code, Cursor, Codex or any MCP client and send your Honeyb API key. This repository holds the setup guide and the registry entry, `server.json`.
 
@@ -14,7 +14,7 @@ This is a hosted remote server. There is no code to install or run. Add one URL 
 
 ## Get a key
 
-Apply for API access at https://www.honeyb.ai/platform/api and tell us your engines and volume. A person issues your key within one working day. Keys start with `hb_live_`.
+Create a key at https://app.honeyb.ai/auth/developer. Keys start with `hb_live_`.
 
 Keep the key in the `HONEYB_API_KEY` environment variable. Every config below reads it from there, so the key never sits in a file.
 
@@ -90,47 +90,38 @@ My Honeyb API key is in the HONEYB_API_KEY environment variable. Read it from th
 
 ## Tools
 
-Eight tools. Two spend credits: `create_visibility_task` asks the engines your prompts, and `create_rank_check` checks Google positions. The other six are free. `list_engines_and_prices` lets the agent quote the cost before it spends anything. Every tool runs the same operation as the REST API, on the same key.
+Sixteen tools. Eight spend credits; the eight that read, list or poll are free. `list_engines_and_prices` lets the agent quote the cost before it spends anything. Every tool runs the same operation as the REST API, on the same key, and every tool carries MCP annotations (`readOnlyHint` true on the free tools).
 
 | Tool | What it does | Credits |
 | --- | --- | --- |
-| `list_engines_and_prices` | Lists the engines a task can run on, whether each searches the web, and every live operation with its price and limits. | Free |
+| `list_engines_and_prices` | Lists the engines, every live operation, its price and its limits, so the agent can quote a cost before it spends. | Free |
 | `create_visibility_task` | Asks the engines you pick a set of prompts about a brand and reads every answer: whether the brand is named, the competitors beside it, the sentiment and the pages cited. | Spends credits |
-| `get_task` | Returns a task's status, its answer counts and the credits held and charged. The agent polls it until the task finishes. | Free |
-| `get_task_results` | Returns every answer, one row per prompt and engine: the answer text, the brand and competitor mentions and the sentiment. | Free |
-| `get_task_citations` | Returns every page the engines cited, with its domain, page classification, position and whether the citing answer named the brand. | Free |
-| `create_rank_check` | Checks where a domain ranks on Google for up to 1,000 keywords: position, ranking URL, SERP features and the AI Overview citation. | Spends credits |
-| `get_rank_check` | Returns a rank check's status and keyword counts, and collects the keywords Google has finished. The agent polls it once a minute. | Free |
-| `get_rank_check_results` | Returns one row per keyword: position, ranking URL and title, SERP features and whether the AI Overview cited the domain. | Free |
-
-Tool annotations: the six read tools are `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`. The two create tools are `readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: false`, `openWorldHint: true`.
+| `get_task` | Returns a task's status, its answer counts and the credits held and charged. | Free |
+| `get_task_results` | Returns every answer, one row per prompt and engine, with the brand and competitor mentions and the sentiment. | Free |
+| `get_task_citations` | Returns every page the engines cited, with its domain, classification, position and whether the citing answer named the brand. | Free |
+| `create_rank_check` | Checks where a domain ranks on Google for up to 1,000 keywords, with the AI Overview citation. | Spends credits |
+| `get_rank_check` | Returns a rank check's status and keyword counts. | Free |
+| `get_rank_check_results` | Returns one row per keyword: position, ranking URL, SERP features and whether the AI Overview cited the domain. | Free |
+| `get_keyword_volume` | Returns Google search volume for a list of keywords. | Spends credits |
+| `get_keyword_difficulty` | Returns Google keyword difficulty for a list of keywords. | Spends credits |
+| `get_backlink_summary` | Returns a domain's backlink totals. | Spends credits |
+| `list_backlinks` | Lists the backlinks pointing at a domain. | Spends credits |
+| `create_google_serp` | Fetches a live Google result page for a keyword and location. | Spends credits |
+| `get_google_serp` | Returns a Google result page that was requested. | Free |
+| `create_google_ai_overview` | Fetches the Google AI Overview for a keyword, with the pages it cites. | Spends credits |
+| `get_google_ai_overview` | Returns an AI Overview that was requested. | Free |
 
 ## Engines and prices
 
-ChatGPT, Google AI Overviews and Google AI Mode are captured from the live apps, with no memory and no personalization. The other engines answer through their model APIs, and every row says which engine it came from.
-
-Prices in US dollars per 1,000 answers, as listed at https://www.honeyb.ai/platform/api.
-
-| Engine | Slug | Collected from | Raw | Enriched |
-| --- | --- | --- | --- | --- |
-| ChatGPT | `chatgpt` | Live app | $1.10 | $3.00 |
-| Google AI Overviews | `google_ai_overviews` | Live app | $1.10 | $3.00 |
-| Google AI Mode | `google_ai_mode` | Live app | $1.10 | $3.00 |
-| Gemini | `gemini` | Model API with web search | $1.10 | $3.00 |
-| Claude | `claude` | Model API with web search | $6.00 | $8.00 |
-| Perplexity | `perplexity` | Model API with web search | On request | On request |
-| Grok | `grok` | Model API | On request | On request |
-| DeepSeek | `deepseek` | Model API | On request | On request |
-
-Google rank checks are $1.00 per 1,000 checks, read from the live Google results page, with the AI Overview citation.
+Twelve engines: ChatGPT (`chatgpt`), Gemini (`gemini`), Claude (`claude`), Perplexity (`perplexity`), Grok (`grok`), Google AI Mode (`google_ai_mode`), Google AI Overviews (`google_ai_overviews`), DeepSeek (`deepseek`), Copilot (`copilot`), Naver AI Briefing (`naver_ai_briefing`), Naver AI Mode (`naver_ai_mode`) and ERNIE (`ernie`). ChatGPT, Google AI Overviews and Google AI Mode are captured from the live apps, with no memory and no personalization.
 
 Raw is the answer text and every source it cited. Enriched is the same answer read into the brands detected, the competitors named, the sentiment and every source classified.
 
-Tool calls spend the same prepaid credits at the same prices as the REST API. Listing, polling and reading are free. Failed answers and unmeasured keywords are never charged, and credits do not expire. Every price: https://www.honeyb.ai/platform/api/pricing
+Tool calls spend the same prepaid credits at the same prices as the REST API. Failed answers and unmeasured keywords are never charged, and credits do not expire. Live prices: https://www.honeyb.ai/platform/api/pricing, or ask the agent to call `list_engines_and_prices`.
 
 ## Limits
 
-- Up to 300 prompts a task, each up to 500 characters, on any of the eight engines.
+- Up to 300 prompts a task, each up to 500 characters, on any engine.
 - Up to 10 competitors a task, always counted when named.
 - Up to 1,000 keywords a rank check, at any Google location code, from a country down to a city.
 - AI answers are collected in the United States.
