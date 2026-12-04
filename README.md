@@ -1,5 +1,7 @@
 # Honeyb MCP server
 
+[![mcptry](https://mcptry.com/badge/ai.honeyb/honeyb)](https://mcptry.com/servers/ai.honeyb/honeyb)
+
 AI search visibility for agents. Honeyb asks ChatGPT, Gemini, Claude, Perplexity, Grok, Google AI Mode, Google AI Overviews, DeepSeek, Copilot, Naver AI Briefing, Naver AI Mode and ERNIE the questions your buyers ask, and reads which brands and sources each answer names. It also checks Google rankings, Google result pages and AI Overviews, keyword volume and difficulty, and backlinks.
 
 This is a hosted remote server. There is no code to install or run. Add one URL to Claude Code, Cursor, Codex or any MCP client and send your Honeyb API key. This repository holds the setup guide and the registry entry, `server.json`.
