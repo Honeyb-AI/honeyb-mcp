@@ -93,8 +93,10 @@ Ask the user for a brand name, its website and one question their buyers ask AI.
 
 ## Tools
 
-Free: `list_engines_and_prices`, `get_task`, `get_task_results`, `get_task_citations`, `get_rank_check`, `get_rank_check_results`, `get_google_serp`, `get_google_ai_overview`.
+22 tools.
 
-Spend credits: `create_visibility_task`, `create_rank_check`, `get_keyword_volume`, `get_keyword_difficulty`, `get_backlink_summary`, `list_backlinks`, `create_google_serp`, `create_google_ai_overview`.
+Free (14): `list_engines_and_prices`, `get_balance`, `get_task`, `get_task_summary`, `get_task_results`, `get_task_citations`, `get_task_recommendations`, `export_task`, `get_rank_check`, `get_rank_check_results`, `get_google_serp`, `get_google_ai_overview`, `get_check`, `find_brands_ai_recommends`. `get_check` and `find_brands_ai_recommends` also run without a key.
+
+Spend credits (8): `create_visibility_task`, `create_rank_check`, `get_keyword_volume`, `get_keyword_difficulty`, `get_backlink_summary`, `list_backlinks`, `create_google_serp`, `create_google_ai_overview`.
 
 Full reference: https://www.honeyb.ai/platform/api/mcp

@@ -17,7 +17,7 @@ This is a hosted remote server. There is no code to install or run. Add one URL 
 - **Live Google result pages and AI Overviews** for any keyword and location.
 - **Keyword volume and difficulty** for a list of keywords.
 - **Backlinks.** A domain's backlink totals and the list of links pointing at it.
-- **Built for agents.** 16 tools with MCP annotations. The agent can quote the cost before it spends, and failed answers are never charged.
+- **Built for agents.** 22 tools with MCP annotations. The agent can quote the cost before it spends, and failed answers are never charged.
 - **One URL, one key.** A hosted remote server over Streamable HTTP. Nothing to install.
 
 ## Best for
@@ -144,7 +144,7 @@ Add this to `~/.gemini/settings.json`:
 
 ### Any other MCP client
 
-Connect to `https://platform.honeyb.ai/mcp` over Streamable HTTP and send `Authorization: Bearer <your key>` with every request. A request without a key gets a 401 with `WWW-Authenticate: Bearer realm="honeyb"`.
+Connect to `https://platform.honeyb.ai/mcp` over Streamable HTTP and send `Authorization: Bearer <your key>` with every request. `initialize` and `tools/list` answer without a key, so a client can discover all 22 tools before it is set up. Tool calls need the key, except the two free lookups `find_brands_ai_recommends` and `get_check`. A tool call that needs a key and has none gets a 401 with a `WWW-Authenticate: Bearer realm="honeyb"` challenge.
 
 ### Let your agent set it up
 
@@ -165,15 +165,19 @@ My Honeyb API key is in the HONEYB_API_KEY environment variable. Read it from th
 
 ## Tools
 
-Sixteen tools. Eight spend credits; the eight that read, list or poll are free. `list_engines_and_prices` lets the agent quote the cost before it spends anything. Every tool runs the same operation as the REST API, on the same key, and every tool carries MCP annotations (`readOnlyHint` true on the free tools).
+Twenty-two tools. Eight spend credits; the fourteen that read, list, poll or look up are free. `list_engines_and_prices` lets the agent quote the cost before it spends anything, and `get_balance` shows what the balance leaves. The task, rank check, keyword, backlink and Google tools run the same operations as the REST API, on the same key, and every tool carries MCP annotations (`readOnlyHint` true on the free tools).
 
 | Tool | What it does | Credits |
 | --- | --- | --- |
 | `list_engines_and_prices` | Lists the engines, every live operation, its price and its limits, so the agent can quote a cost before it spends. | Free |
+| `get_balance` | Returns the account's prepaid credit balance, so the agent can check it before a large task. | Free |
 | `create_visibility_task` | Asks the engines you pick a set of prompts about a brand and reads every answer: whether the brand is named, the competitors beside it, the sentiment and the pages cited. | Spends credits |
 | `get_task` | Returns a task's status, its answer counts and the credits held and charged. | Free |
+| `get_task_summary` | Returns a task's totals: how often answers name and recommend the brand, its rank and sentiment, per engine and per prompt, the brands named most and the domains cited most. | Free |
 | `get_task_results` | Returns every answer, one row per prompt and engine, with the brand and competitor mentions and the sentiment. | Free |
 | `get_task_citations` | Returns every page the engines cited, with its domain, classification, position and whether the citing answer named the brand. | Free |
+| `get_task_recommendations` | Returns up to five concrete next steps for a finished task, drawn from its own answers: content gaps, source gaps, engine gaps and tone risks. | Free |
+| `export_task` | Returns a download link to every answer of a task as an xlsx or csv spreadsheet. | Free |
 | `create_rank_check` | Checks where a domain ranks on Google for up to 1,000 keywords, with the AI Overview citation. | Spends credits |
 | `get_rank_check` | Returns a rank check's status and keyword counts. | Free |
 | `get_rank_check_results` | Returns one row per keyword: position, ranking URL, SERP features and whether the AI Overview cited the domain. | Free |
@@ -185,6 +189,8 @@ Sixteen tools. Eight spend credits; the eight that read, list or poll are free. 
 | `get_google_serp` | Returns a Google result page that was requested. | Free |
 | `create_google_ai_overview` | Fetches the Google AI Overview for a keyword, with the pages it cites. | Spends credits |
 | `get_google_ai_overview` | Returns an AI Overview that was requested. | Free |
+| `get_check` | Reads the progress and results of an AI visibility check by its `check_id`. Runs without a key. | Free |
+| `find_brands_ai_recommends` | Looks up which brands ChatGPT named for real buying questions in a category, from dated captures, with the pages it cited. Runs without a key. | Free |
 
 ## Engines and prices
 
