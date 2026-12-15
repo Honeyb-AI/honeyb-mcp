@@ -8,6 +8,32 @@ Honeyb asks ChatGPT, Gemini, Claude, Perplexity, Grok, Google AI Mode, Google AI
 
 This is a hosted remote server. There is no code to install or run. Add one URL to Claude Code, Cursor, Codex or any MCP client and send your Honeyb API key. This repository holds the setup guide and the registry entry, `server.json`.
 
+## Features
+
+- **AI search visibility on 12 engines.** Ask ChatGPT, Google AI Mode, Google AI Overviews, Gemini, Claude, Perplexity and 6 more the questions your buyers ask. Every answer comes from the live app, not a model API.
+- **Brand mentions, competitors and sentiment.** See whether each answer names your brand, which competitors it names beside you, and how it talks about you.
+- **Every cited source.** Get each page an engine cited, with its domain, its position and whether the citing answer named your brand.
+- **Google rank tracking.** Check up to 1,000 keywords at once, at any Google location, with SERP features and whether the AI Overview cites your domain.
+- **Live Google result pages and AI Overviews** for any keyword and location.
+- **Keyword volume and difficulty** for a list of keywords.
+- **Backlinks.** A domain's backlink totals and the list of links pointing at it.
+- **Built for agents.** 16 tools with MCP annotations. The agent can quote the cost before it spends, and failed answers are never charged.
+- **One URL, one key.** A hosted remote server over Streamable HTTP. Nothing to install.
+
+## Best for
+
+- SEO and GEO teams tracking how AI search engines describe their brand.
+- Agencies reporting AI search visibility and Google rankings for clients.
+- Content teams finding the pages AI engines cite, so they know where to earn a mention.
+- Developers building AI visibility dashboards, reports and agents.
+
+## Try asking your agent
+
+- "Which brands does ChatGPT recommend for project management software, and which pages does it cite?"
+- "Compare how Gemini, Perplexity and Google AI Mode answer our top 20 buyer questions."
+- "Where do we rank on Google for these 200 keywords, and which AI Overviews cite us?"
+- "Find the keyword volume and difficulty for these terms, then list the backlinks of the top-ranking competitor."
+
 | | |
 | --- | --- |
 | Endpoint | `https://platform.honeyb.ai/mcp` |
@@ -20,7 +46,7 @@ This is a hosted remote server. There is no code to install or run. Add one URL 
 
 Create a key at https://app.honeyb.ai/auth/developer. Keys start with `hb_live_`.
 
-Keep the key in the `HONEYB_API_KEY` environment variable. Every config below reads it from there, so the key never sits in a file.
+Keep the key in the `HONEYB_API_KEY` environment variable. The configs below read it from there (VS Code asks for it once instead), so the key never sits in a file.
 
 ```bash
 export HONEYB_API_KEY="hb_live_..."
@@ -42,6 +68,12 @@ Add this to `.mcp.json` in your project:
     }
   }
 }
+```
+
+Or add it from the terminal:
+
+```bash
+claude mcp add --transport http --scope project honeyb https://platform.honeyb.ai/mcp --header 'Authorization: Bearer ${HONEYB_API_KEY}'
 ```
 
 ### Cursor
@@ -69,6 +101,45 @@ Add this to `~/.codex/config.toml`:
 [mcp_servers.honeyb]
 url = "https://platform.honeyb.ai/mcp"
 bearer_token_env_var = "HONEYB_API_KEY"
+```
+
+### VS Code
+
+Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it securely:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "honeyb-api-key",
+      "description": "Honeyb API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "honeyb": {
+      "type": "http",
+      "url": "https://platform.honeyb.ai/mcp",
+      "headers": { "Authorization": "Bearer ${input:honeyb-api-key}" }
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+Add this to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "honeyb": {
+      "httpUrl": "https://platform.honeyb.ai/mcp",
+      "headers": { "Authorization": "Bearer $HONEYB_API_KEY" }
+    }
+  }
+}
 ```
 
 ### Any other MCP client
