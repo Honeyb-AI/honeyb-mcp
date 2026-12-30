@@ -205,7 +205,7 @@ Tool calls spend the same prepaid credits at the same prices as the REST API. Fa
 - Up to 300 prompts a task, each up to 500 characters, on any engine.
 - Up to 10 competitors a task, always counted when named.
 - Up to 1,000 keywords a rank check, at any Google location code, from a country down to a city.
-- AI answers are collected in the United States.
+- AI answers are requested for the country, state or city you set with `location_code` (`find_location` looks one up by name), at the finest level each engine supports. Without one, the United States is used. Gemini and the two Naver engines serve only some countries, and ERNIE takes no location.
 - 3,000 requests an hour per key, shared with the REST API.
 - Results are kept 30 days after submission.
 
